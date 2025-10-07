@@ -1,0 +1,104 @@
+version: "3.9"
+
+services:
+  mongodb:
+    image: mongo:6
+    container_name: memorise-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+  redis:
+    image: redis:7
+    container_name: memorise-redis
+    ports:
+      - "6379:6379"
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: memorise-rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+
+  auth-service:
+    build:
+      context: ../../
+      dockerfile: services/auth-service/Dockerfile
+    env_file:
+      - ../../.env
+      - ../../services/auth-service/.env
+    ports:
+      - "3001:3001"
+    depends_on:
+      - mongodb
+      - redis
+
+  deck-service:
+    build:
+      context: ../../
+      dockerfile: services/deck-service/Dockerfile
+    env_file:
+      - ../../.env
+      - ../../services/deck-service/.env
+    ports:
+      - "3002:3002"
+    depends_on:
+      - mongodb
+      - redis
+
+  study-service:
+    build:
+      context: ../../
+      dockerfile: services/study-service/Dockerfile
+    env_file:
+      - ../../.env
+      - ../../services/study-service/.env
+    ports:
+      - "3003:3003"
+    depends_on:
+      - mongodb
+      - redis
+
+  ai-service:
+    build:
+      context: ../../
+      dockerfile: services/ai-service/Dockerfile
+    env_file:
+      - ../../.env
+      - ../../services/ai-service/.env
+    ports:
+      - "3004:3004"
+    depends_on:
+      - mongodb
+      - redis
+
+  file-service:
+    build:
+      context: ../../
+      dockerfile: services/file-service/Dockerfile
+    env_file:
+      - ../../.env
+      - ../../services/file-service/.env
+    ports:
+      - "3005:3005"
+    depends_on:
+      - mongodb
+      - redis
+
+  notification-service:
+    build:
+      context: ../../
+      dockerfile: services/notification-service/Dockerfile
+    env_file:
+      - ../../.env
+      - ../../services/notification-service/.env
+    ports:
+      - "3006:3006"
+    depends_on:
+      - redis
+      - rabbitmq
+
+volumes:
+  mongo-data:

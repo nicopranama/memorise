@@ -1,0 +1,33 @@
+{
+  "name": "memorise",
+  "version": "1.0.0",
+  "main": "index.js",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "services/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:auth\" \"npm run dev:deck\" \"npm run dev:study\" \"npm run dev:notification\" \"npm run dev:file\" \"npm run dev:ai\"",
+    "dev:auth": "npm run dev --workspace=auth-service",
+    "dev:deck": "npm run dev --workspace=deck-service",
+    "dev:study": "npm run dev --workspace=study-service",
+    "dev:notification": "npm run dev --workspace=notification-service",
+    "dev:file": "npm run dev --workspace=file-service",
+    "dev:ai": "npm run dev --workspace=ai-service",
+    "lint": "eslint \"services/**/src/**/*.js\"",
+    "lint:fix": "eslint \"services/**/src/**/*.js\" --fix",
+    "format": "prettier --write \"services/**/src/**/*.{js,json,md}\"",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "eslint": "^9.37.0",
+    "prettier": "^3.6.2"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": ""
+}
